@@ -1,0 +1,22 @@
+model:
+  path: "core/models/model_scripted.pt"   # Path to TorchScript .pt file
+  device: "cpu"                           # "cpu" or "cuda"
+  input_size: 512                         # Patch size expected by model (px)
+  threshold: 0.5                          # Sigmoid threshold for binary mask
+
+wsi:
+  target_mpp: 0.88                        # Target microns-per-pixel (10x mag)
+  patch_size: 512                         # Extraction patch size (px)
+  overlap: 64                             # Overlap between patches (px) to reduce seam artifacts
+  batch_size: 8                           # Number of patches per inference batch
+  tissue_threshold: 0.05                  # Min tissue ratio to process a patch (skip background)
+
+output:
+  dir: "outputs/"
+  format: "tiff"                          # "tiff" or "png"
+  downsample_factor: 4                 # Output mask resolution relative to inference level
+  save_overlay: false                     # Also save a RGB+mask overlay for QC
+
+logging:
+  level: "INFO"
+  log_file: "logs/pipeline.log"
