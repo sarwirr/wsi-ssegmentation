@@ -126,7 +126,7 @@ Arguments:
   INPUT_PATH  Path to a WSI file or a directory containing WSI files.
 
 Options:
-  -c, --config PATH       YAML configuration file [default: config/default.yaml]
+  -c, --config PATH       YAML configuration file [default: core/default.yaml]
   -m, --model PATH        Override model path
   --device TEXT           Override device: cpu or cuda
   -b, --batch-size INT    Override inference batch size
